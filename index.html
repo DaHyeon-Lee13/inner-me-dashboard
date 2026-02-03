@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inner Me Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="appHeader">
+    <div class="titleWrap">
+      <h1 class="appTitle">Inner Me</h1>
+      <p class="appSub">나를 기록하고, 나를 알아가는 작은 대시보드</p>
+    </div>
+
+    <nav class="tabs">
+      <button class="tabBtn isActive" data-tab="profile">Profile</button>
+      <button class="tabBtn" data-tab="calendar">Calendar</button>
+      <button class="tabBtn" data-tab="insights">Insights</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- PROFILE -->
+    <section id="tab-profile" class="tabSection isVisible">
+      <div class="grid2">
+        <div class="card">
+          <h2 class="cardTitle">내 정보 (솔직하게 적기)</h2>
+
+          <div class="field">
+            <label>나를 한 줄로</label>
+            <input id="p_oneLine" type="text" placeholder="예: 겉은 차분하지만 속은 생각이 많은 사람" />
+          </div>
+
+          <div class="field">
+            <label>성격</label>
+            <textarea id="p_personality" rows="3" placeholder="예: 낯가리지만 친해지면 말이 많음"></textarea>
+          </div>
+
+          <div class="field">
+            <label>지금 나의 역할/직업</label>
+            <input id="p_job" type="text" placeholder="예: 숭실대 글로벌미디어학부 1학년" />
+          </div>
+
+          <div class="field">
+            <label>가족관계</label>
+            <input id="p_family" type="text" placeholder="예: 부모님, 형제자매 등" />
+          </div>
+
+          <div class="field">
+            <label>취미</label>
+            <input id="p_hobby" type="text" placeholder="예: 음악, 게임, 산책, 유튜브…" />
+          </div>
+
+          <div class="field">
+            <label>요즘 고민</label>
+            <textarea id="p_worry" rows="3" placeholder="예: 진로, 관계, 공부, 생활 리듬…"></textarea>
+          </div>
+
+          <div class="field">
+            <label>좋아하는 것</label>
+            <input id="p_like" type="text" placeholder="예: 커피, 새벽, 따뜻한 말…" />
+          </div>
+
+          <div class="field">
+            <label>싫어하는 것</label>
+            <input id="p_dislike" type="text" placeholder="예: 재촉, 소음, 불확실함…" />
+          </div>
+
+          <div class="btnRow">
+            <button class="btnPrimary" id="btnSaveProfile">Save</button>
+            <button class="btnGhost" id="btnResetProfile">Reset</button>
+          </div>
+
+          <p class="hint" id="profileHint"></p>
+        </div>
+
+        <div class="card">
+          <h2 class="cardTitle">내 키워드 카드</h2>
+          <p class="desc">Profile에 입력한 내용이 카드로 정리돼 보여요. (나중에 디자인 더 예쁘게 가능)</p>
+          <div id="profileCards" class="pillBoard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="tab-calendar" class="tabSection">
+      <div class="grid2">
+        <div class="card">
+          <div class="calHeader">
+            <button class="btnGhost small" id="btnPrevMonth">←</button>
+            <div>
+              <h2 class="cardTitle" id="calTitle">2026. 01</h2>
+              <p class="desc">날짜를 클릭해서 그날의 나를 기록해요.</p>
+            </div>
+            <button class="btnGhost small" id="btnNextMonth">→</button>
+          </div>
+
+          <div class="weekHeader">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+
+          <div id="calendarGrid" class="calendarGrid"></div>
+
+          <div class="legend">
+            <span class="dot hasEntry"></span> 기록 있음
+            <span class="dot hasInsight"></span> 깨달음 있음
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="cardTitle">Daily Entry</h2>
+          <p class="desc" id="entryDateText">날짜를 선택하세요.</p>
+
+          <div class="field">
+            <label>Mood (1~5)</label>
+            <div class="moodRow" id="moodRow">
+              <button class="moodBtn" data-mood="1">😡</button>
+              <button class="moodBtn" data-mood="2">😞</button>
+              <button class="moodBtn" data-mood="3">😐</button>
+              <button class="moodBtn" data-mood="4">🙂</button>
+              <button class="moodBtn" data-mood="5">😄</button>
+            </div>
+            <p class="hint" id="moodHint">선택: -</p>
+          </div>
+
+          <div class="field">
+            <label>Sleep (0~10)</label>
+            <input id="sleepRange" type="range" min="0" max="10" value="7" />
+            <div class="rangeText">수면: <span id="sleepValue">7</span>h</div>
+          </div>
+
+          <div class="field">
+            <label>Energy (1~5)</label>
+            <input id="energyRange" type="range" min="1" max="5" value="3" />
+            <div class="rangeText">에너지: <span id="energyValue">3</span>/5</div>
+          </div>
+
+          <div class="field">
+            <label>Memo</label>
+            <textarea id="memoText" rows="4" placeholder="오늘 있었던 일, 감정, 생각을 적어봐."></textarea>
+          </div>
+
+          <div class="field">
+            <label>Insight (오늘의 깨달음)</label>
+            <textarea id="insightText" rows="2" placeholder="짧게 한 줄로 적어도 좋아."></textarea>
+          </div>
+
+          <div class="btnRow">
+            <button class="btnPrimary" id="btnSaveEntry" disabled>Save</button>
+            <button class="btnGhost" id="btnDeleteEntry" disabled>Delete</button>
+          </div>
+
+          <p class="hint" id="entryHint"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section id="tab-insights" class="tabSection">
+      <div class="card">
+        <div class="insHeader">
+          <h2 class="cardTitle">Insights</h2>
+          <div class="insTools">
+            <input id="insSearch" class="insSearch" type="text" placeholder="검색 (예: 불안, 관계, 공부…)" />
+            <button class="btnGhost small" id="btnExport">Export JSON</button>
+          </div>
+        </div>
+        <p class="desc">달력에서 쓴 “오늘의 깨달음”을 날짜별로 모아 보여줘요.</p>
+
+        <div id="insightList" class="insightList"></div>
+
+        <p class="hint" id="insHint"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>LocalStorage 기반(서버 없이 저장됨). 브라우저 데이터 삭제하면 기록도 사라질 수 있어요.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
